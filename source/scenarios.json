@@ -1,0 +1,238 @@
+[
+  {
+    "id": "baseline-cavlc",
+    "damage": "Потерян индекс и параметры AVC",
+    "container": "MOV",
+    "codecs": [
+      "h264"
+    ],
+    "errors": [
+      "moov atom not found",
+      "нет проверенной пары SPS/PPS"
+    ],
+    "match": {
+      "intra_p": true,
+      "dense": true
+    },
+    "method": "avc-grid",
+    "parameters": {
+      "width": 1280,
+      "height": 720,
+      "qp": 26,
+      "ref": 1,
+      "weightp": 0,
+      "cabac": 0,
+      "bframes": 0,
+      "psy": 0,
+      "8x8dct": 0
+    },
+    "steps": [
+      "цепочки AVCC",
+      "проверка PPS, IDR и высоты",
+      "пробы по записи",
+      "POC и таблицы MP4",
+      "проверка AAC при наличии"
+    ],
+    "verify": [
+      "декодирование",
+      "изображение",
+      "пакеты и длительность",
+      "переходы по времени",
+      "звук и смещение при наличии",
+      "повторный строгий проход"
+    ]
+  },
+  {
+    "id": "main-cabac",
+    "damage": "Потерян индекс и параметры AVC",
+    "container": "MOV",
+    "codecs": [
+      "h264",
+      "aac"
+    ],
+    "errors": [
+      "moov atom not found",
+      "нет проверенной пары SPS/PPS"
+    ],
+    "match": {
+      "intra_p": true,
+      "audio": true
+    },
+    "method": "avc-grid",
+    "parameters": {
+      "width": 720,
+      "height": 1280,
+      "qp": 19,
+      "ref": 2,
+      "cabac": 1,
+      "bframes": 0,
+      "8x8dct": 0
+    },
+    "steps": [
+      "цепочки AVCC",
+      "проверка PPS, IDR и высоты",
+      "пробы по записи",
+      "POC и таблицы MP4",
+      "проверка AAC при наличии"
+    ],
+    "verify": [
+      "декодирование",
+      "изображение",
+      "пакеты и длительность",
+      "переходы по времени",
+      "звук и смещение при наличии",
+      "повторный строгий проход"
+    ]
+  },
+  {
+    "id": "high-reorder",
+    "damage": "Потерян индекс и параметры AVC",
+    "container": "MOV",
+    "codecs": [
+      "h264",
+      "aac"
+    ],
+    "errors": [
+      "moov atom not found",
+      "нет проверенной пары SPS/PPS"
+    ],
+    "match": {
+      "intra_p": false,
+      "audio": true
+    },
+    "method": "avc-grid",
+    "parameters": {
+      "width": 544,
+      "height": 960,
+      "qp": 23,
+      "ref": 3,
+      "cabac": 1,
+      "bframes": 3,
+      "8x8dct": 1
+    },
+    "steps": [
+      "цепочки AVCC",
+      "проверка PPS, IDR и высоты",
+      "пробы по записи",
+      "POC и таблицы MP4",
+      "проверка AAC при наличии"
+    ],
+    "verify": [
+      "декодирование",
+      "изображение",
+      "пакеты и длительность",
+      "переходы по времени",
+      "звук и смещение при наличии",
+      "повторный строгий проход"
+    ]
+  },
+  {
+    "id": "ps-mpeg1video",
+    "damage": "Повреждён системный поток",
+    "container": "MPEG",
+    "codecs": [
+      "mpeg1video",
+      "mp2"
+    ],
+    "errors": [
+      "corrupt",
+      "truncated",
+      "invalid data"
+    ],
+    "match": {
+      "damaged": true
+    },
+    "method": "recode",
+    "parameters": {
+      "codec": "libx264",
+      "crf": 17,
+      "pix_fmt": "yuv420p",
+      "audio": "aac",
+      "flags": "+genpts+ignidx+discardcorrupt"
+    },
+    "steps": [
+      "проверка пакетов",
+      "перенос при возможности",
+      "программное декодирование и повторная проверка"
+    ],
+    "verify": [
+      "декодирование",
+      "изображение",
+      "пакеты и длительность",
+      "переходы по времени",
+      "звук и смещение при наличии",
+      "повторный строгий проход"
+    ]
+  },
+  {
+    "id": "ps-mpeg2video",
+    "damage": "Повреждён системный поток",
+    "container": "MPEG",
+    "codecs": [
+      "mpeg2video",
+      "mp2"
+    ],
+    "errors": [
+      "corrupt",
+      "truncated",
+      "invalid data"
+    ],
+    "match": {
+      "damaged": true
+    },
+    "method": "recode",
+    "parameters": {
+      "codec": "libx264",
+      "crf": 17,
+      "pix_fmt": "yuv420p",
+      "audio": "aac",
+      "flags": "+genpts+ignidx+discardcorrupt"
+    },
+    "steps": [
+      "проверка пакетов",
+      "перенос при возможности",
+      "программное декодирование и повторная проверка"
+    ],
+    "verify": [
+      "декодирование",
+      "изображение",
+      "пакеты и длительность",
+      "переходы по времени",
+      "звук и смещение при наличии",
+      "повторный строгий проход"
+    ]
+  },
+  {
+    "id": "avi-index",
+    "damage": "Утрачен индекс AVI",
+    "container": "AVI",
+    "codecs": [
+      "mpeg4",
+      "mp3"
+    ],
+    "errors": [
+      "missing index"
+    ],
+    "match": {
+      "index": true
+    },
+    "method": "copy",
+    "parameters": {
+      "codec": "copy",
+      "movflags": "+faststart"
+    },
+    "steps": [
+      "прочитать пакеты",
+      "пересобрать MP4",
+      "проверить перемотку"
+    ],
+    "verify": [
+      "декодирование",
+      "изображение",
+      "пакеты и длительность",
+      "переходы по времени",
+      "звук и смещение при наличии",
+      "повторный строгий проход"
+    ]
+  }
+]

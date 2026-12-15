@@ -1,0 +1,14 @@
+# Only project sources, docs and the original icon belong in Git.
+*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/README.md
+!/GUIDE.md
+!/TESTS.md
+!/CONTRIBUTING.md
+!/source/
+!/source/*.py
+!/source/requirements.txt
+!/source/scenarios.json
+!/source/app.ico
